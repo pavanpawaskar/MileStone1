@@ -1,0 +1,352 @@
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Namma Kudla — Travel Blog</title>
+  <meta name="description" content="Namma Kudla travel blog — guides, stories, and tips about Kudla (Mangalore)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#85a0f0;--card:#ffffff;--muted:#16e4d3;--accent:#0ea5a4;--accent-600:#f07e0d;--glass: rgba(12, 106, 206, 0.6);
+      --radius:12px;--shadow: 0 6px 18px rgba(15,23,42,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:var(--bg);color:#0b1220;margin:0}
+    a{color:inherit;text-decoration:none}
+    header{background:linear-gradient(90deg,#fff 0%, #f1f6f9 100%);position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(11,18,32,0.04)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .nav{display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .logo{display:flex;gap:12px;align-items:center;font-weight:700}
+    .logo .mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-600));display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    nav ul{display:flex;gap:12px;align-items:center;list-style:none;padding:0;margin:0}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;padding:48px 0;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));padding:32px;border-radius:16px;box-shadow:var(--shadow)}
+    .hero h1{font-size:28px;margin:0 0 8px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .search{display:flex;gap:8px}
+    .search input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(11,18,32,0.06)}
+    .search button{padding:12px 14px;border-radius:10px;border:none;background:var(--accent);color:white}
+
+    /* Posts grid */
+    .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .post{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .post img{width:100%;height:160px;object-fit:cover}
+    .post .meta{padding:14px}
+    .post h3{margin:0 0 8px;font-size:16px}
+    .post p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Sidebar */
+    .sidebar{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+    .widgets{display:flex;flex-direction:column;gap:12px}
+
+    /* Destinations */
+    .dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .dest{background:linear-gradient(180deg,#fff,#fbfeff);padding:12px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+    .dest img{width:88px;height:70px;object-fit:cover;border-radius:8px}
+
+    /* Guides */
+    .guides{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+    .guide{background:var(--card);padding:12px;border-radius:12px;text-align:center;box-shadow:var(--shadow)}
+    .avatar{width:72px;height:72px;border-radius:999px;background:linear-gradient(135deg,#fde68a,#fb7185);display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#102a43;margin-bottom:8px}
+
+    /* Footer */
+    footer{padding:32px 0;margin-top:36px;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:1000px){.posts,.dest-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.guides{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){.posts{grid-template-columns:1fr}.dest-grid{grid-template-columns:1fr}.guides{grid-template-columns:1fr}.container{padding:16px}}
+
+    /* Small components */
+    .chip{padding:6px 10px;border-radius:999px;background:#f1f5f9;color:#0b1220;font-weight:600;font-size:13px}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(10,12,18,0.45);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{background:var(--card);max-width:720px;width:100%;border-radius:12px;padding:20px}
+
+    /* Tiny dashboard */
+    .dashboard{display:grid;grid-template-columns:1fr 360px;gap:16px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow)}
+
+    /* search results highlight */
+    mark{background:linear-gradient(90deg,#fff6bf,#fde68a);padding:0 4px;border-radius:4px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="mark">NK</div>
+        <div>
+          <div style="font-size:14px">Namma Kudla</div>
+          <div style="font-size:11px;color:var(--muted)">Explore Kudla — culture, food & coast</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#guides">Guides</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a class="cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <h1>Welcome to Namma Kudla</h1>
+        <p>Discover the coastal charm, rich culture and hidden gems of Kudla (Mangalore). Read stories, get travel tips, and find local guides to plan your perfect trip.</p>
+
+        <div class="search">
+          <input id="searchInput" placeholder="Search posts, destinations or guides..." />
+          <button onclick="doSearch()">Search</button>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <span class="chip">Featured</span>
+          <span class="chip">Coast & Beaches</span>
+          <span class="chip">Cuisine</span>
+        </div>
+      </div>
+
+      <aside>
+        <div class="sidebar">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div style="font-weight:700">Featured Post</div>
+            <div class="muted">Oct 20, 2025</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=5e0c2b4a82b1be9a2e2b6f2c" alt="beach" style="width:96px;height:72px;object-fit:cover;border-radius:8px" />
+            <div>
+              <div style="font-weight:700">Sunset at Panambur</div>
+              <div class="muted" style="font-size:13px">A quick guide to enjoying the perfect sunset.</div>
+            </div>
+          </div>
+          <hr style="border:none;border-top:1px solid rgba(11,18,32,0.04);margin:12px 0" />
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <input id="newsletterEmail" placeholder="Subscribe to newsletter" style="padding:10px;border-radius:8px;border:1px solid rgba(11,18,32,0.06)" />
+            <button onclick="subscribe()" style="padding:10px;border-radius:8px;border:none;background:var(--accent);color:white">Subscribe</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Main content: posts + sidebar -->
+    <section style="display:grid;grid-template-columns:1fr 320px;gap:22px;margin-top:22px">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 id="blog">Recent Posts</h2>
+          <div class="muted">Showing <span id="postCount">6</span> posts</div>
+        </div>
+
+        <div class="posts" id="postsGrid">
+          <!-- posts inserted by JS -->
+        </div>
+      </div>
+
+      <aside style="display:flex;flex-direction:column;gap:12px">
+        <div class="sidebar">
+          <div style="font-weight:700;margin-bottom:8px">Categories</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button class="chip" onclick="filterBy('All')">All</button>
+            <button class="chip" onclick="filterBy('Beaches')">Beaches</button>
+            <button class="chip" onclick="filterBy('Food')">Food</button>
+            <button class="chip" onclick="filterBy('Culture')">Culture</button>
+            <button class="chip" onclick="filterBy('Adventure')">Adventure</button>
+          </div>
+        </div>
+
+        <div class="sidebar">
+          <div style="font-weight:700;margin-bottom:8px">Popular Tags</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="muted">#beach</span>
+            <span class="muted">#malpe</span>
+            <span class="muted">#kudlafood</span>
+            <span class="muted">#temples</span>
+          </div>
+        </div>
+
+        <div class="sidebar">
+          <div style="font-weight:700;margin-bottom:8px">Recent Comments</div>
+          <div class="muted">"Loved this guide to Kudla street food" —  Pavan Pawaskar </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations" style="margin-top:28px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Popular Destinations</h2>
+        <div class="muted">Top places to visit around Kudla</div>
+      </div>
+      <div class="dest-grid" id="destGrid">
+        <!-- inserted by JS -->
+      </div>
+    </section>
+
+    <!-- Guides -->
+    <section id="guides" style="margin-top:28px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Local Guides</h2>
+        <div class="muted">Connect with experienced guides</div>
+      </div>
+      <div class="guides" id="guidesGrid">
+        <!-- inserted by JS -->
+      </div>
+    </section>
+
+    <!-- Dashboard preview -->
+    <section style="margin-top:28px">
+      <h2>Dashboard Overview</h2>
+      <div class="dashboard">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="muted">Total Users</div>
+              <div style="font-size:22px;font-weight:700">12,482</div>
+            </div>
+            <div>
+              <div class="muted">Active Today</div>
+              <div style="font-weight:700">1,238</div>
+            </div>
+          </div>
+          <hr style="border:none;border-top:1px solid rgba(11,18,32,0.04);margin:12px 0" />
+          <div class="muted">Top posts</div>
+          <ol>
+            <li>Best Beaches near Kudla</li>
+            <li>Kudla Street Food Walk</li>
+            <li>Temple Trails & Culture</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <div class="muted">Quick Actions</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+            <button style="padding:10px;border-radius:8px;border:none;background:#a6dc06">Create Post</button>
+            <button style="padding:10px;border-radius:8px;border:none;background:#1f6dd3">Manage Users</button>
+            <button style="padding:10px;border-radius:8px;border:none;background:#fde68a">View Feedback</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="margin-top:32px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <div style="font-weight:700">Namma Kudla</div>
+          <div class="muted">© 2025 Namma Kudla. All rights reserved.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal for Guide contact -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="modalTitle">Contact Guide</h3>
+      <p class="muted" id="modalGuideBio">Send a message to the guide for personalized advice.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+        <input id="visitorName" placeholder="Your name" style="padding:10px;border-radius:8px;border:1px solid rgba(11,18,32,0.06)" />
+        <input id="visitorEmail" placeholder="Your email" style="padding:10px;border-radius:8px;border:1px solid rgba(11,18,32,0.06)" />
+        <textarea id="visitorMessage" placeholder="Message" style="padding:10px;border-radius:8px;border:1px solid rgba(11,18,32,0.06);min-height:120px"></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button onclick="sendMessage()" style="padding:10px;border-radius:8px;border:none;background:var(--accent);color:white">Send</button>
+          <button onclick="closeModal()" style="padding:10px;border-radius:8px;border:none;background:#f3f4f6">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample content data (front-end demo only). Replace with API calls when integrating backend.
+    const posts = [
+      {id:1,title:'Best Beaches near Kudla',category:'Beaches',author:'Ravi',date:'2025-10-05',excerpt:'A guide to the most beautiful beaches near Kudla.',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5e0c2b4a82b1be9a2e2b6f2c'},
+      {id:2,title:'Kudla Street Food Walk',category:'Food',author:'Asha',date:'2025-09-21',excerpt:'Taste the best street food in town — dosas, seafood and more.',img:'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc'},
+      {id:3,title:'Temple Trails & Culture',category:'Culture',author:'Dr. Meera',date:'2025-08-15',excerpt:'Explore the heritage temples and festivals.',img:'data:image/jpeg;base64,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'},
+      {id:4,title:'Adventure Kayaking Around Kudla',category:'Adventure',author:'Vikram',date:'2025-07-11',excerpt:'Kayaking routes and safety tips.',img:'https://www.shutterstock.com/image-photo/tourist-people-enjoying-kayaking-kavvayi-260nw-2412617993.jpg'},
+      {id:5,title:'Hidden Cafés and Coastal Eats',category:'Food',author:'Sana',date:'2025-06-02',excerpt:'Cozy cafes with sea views and the best local coffee.',img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=jkl'},
+    ];
+
+    const destinations = [
+      {id:'d1',name:'Panambur Beach',desc:'Popular beach with sunset views',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=5e0c2b4a82b1be9a2e2b6f2c'},
+      {id:'d2',name:'St. Aloysius Chapel',desc:'Famous for its frescoes',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbmjFFWVrGASdh2kG1p3e3l5bfGpO-4EfVZ4bgG0xBKmxxh4Z6N2STZV-dXuxNbDe0lqY&usqp=CAU'},
+      {id:'d3',name:'Sasihitlu Beach',desc:'Quiet beach with waves for surfers',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhGR707xWEb37XX6tLHlSoQJsathtcS1AYltgiQjB1HFRqdusdH7LT71W_BnQzubTyaPU&usqp=CAU'}
+    ];
+
+    const guides = [
+      {id:'g1',name:'Anita Rao',bio:'Local culture and temple walks. 8+ years experience.',expertise:['Culture','Temples'],rating:4.8},
+      {id:'g2',name:'Manu D',bio:'Coastal food tours & seafood specialist.',expertise:['Food','Beaches'],rating:4.7},
+      {id:'g3',name:'Suresh',bio:'Adventure guide — kayaking and trails.',expertise:['Adventure'],rating:4.9},
+    ];
+
+    // Render functions
+    function renderPosts(list){
+      const grid = document.getElementById('postsGrid'); grid.innerHTML = '';
+      list.forEach(p => {
+        const div = document.createElement('article'); div.className='post';
+        div.innerHTML = `<img src="${p.img}" alt="${escapeHtml(p.title)}" /><div class="meta"><h3>${escapeHtml(p.title)}</h3><div class="muted">By ${escapeHtml(p.author)} · ${escapeHtml(p.date)}</div><p>${escapeHtml(p.excerpt)}</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><button style='padding:8px;border-radius:8px;border:none;background:transparent;color:var(--accent);font-weight:600' onclick='openPost(${p.id})'>Read</button><div class=\"chip\">${escapeHtml(p.category)}</div></div></div>`;
+        grid.appendChild(div);
+      });
+      document.getElementById('postCount').innerText = list.length;
+    }
+
+    function renderDestinations(){
+      const grid = document.getElementById('destGrid'); grid.innerHTML='';
+      destinations.forEach(d=>{
+        const div = document.createElement('div'); div.className='dest';
+        div.innerHTML = `<img src="${d.img}" alt="${escapeHtml(d.name)}" /><div><div style=\"font-weight:700\">${escapeHtml(d.name)}</div><div class=\"muted\">${escapeHtml(d.desc)}</div></div>`;
+        grid.appendChild(div);
+      })
+    }
+
+    function renderGuides(){
+      const grid = document.getElementById('guidesGrid'); grid.innerHTML='';
+      guides.forEach(g=>{
+        const div = document.createElement('div'); div.className='guide';
+        div.innerHTML = `<div class='avatar'>${g.name.split(' ').map(n=>n[0]).slice(0,2).join('')}</div><div style=\"font-weight:700\">${escapeHtml(g.name)}</div><div class=\"muted\">${escapeHtml(g.bio)}</div><div style=\"margin-top:8px;display:flex;gap:8px;justify-content:center\"><button style=\"padding:8px;border-radius:8px;border:none;background:var(--accent);color:white\" onclick=\"openGuide('${g.id}')\">Contact</button><button style=\"padding:8px;border-radius:8px;border:none;background:#f3f4f6\" onclick=\"viewGuide('${g.id}')\">Profile</button></div>`;
+        grid.appendChild(div);
+      })
+    }
+
+    // Utilities
+    function escapeHtml(s){ if(!s) return ''; return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // Filters & search
+    let currentList = posts.slice();
+    function filterBy(cat){ if(cat==='All') currentList = posts.slice(); else currentList = posts.filter(p=>p.category===cat); renderPosts(currentList) }
+    function doSearch(){ const q = document.getElementById('searchInput').value.trim().toLowerCase(); if(!q){ renderPosts(posts); return };
+      const results = posts.filter(p=> p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q) || p.author.toLowerCase().includes(q));
+      if(results.length===0){ alert('No results found. Try different keywords.'); }
+      renderPosts(results.map(r=> ({...r, title: r.title.replace(new RegExp(q,'ig'), m => `<mark>${m}</mark>`)})));
+    }
+
+    // Modal handling
+    function openGuide(id){ const g = guides.find(x=>x.id===id); if(!g) return; document.getElementById('modalTitle').innerText = 'Contact ' + g.name; document.getElementById('modalGuideBio').innerText = g.bio; document.getElementById('modalBackdrop').style.display='flex'; }
+    function closeModal(e){ if(e && e.target !== document.getElementById('modalBackdrop')) return; document.getElementById('modalBackdrop').style.display='none'; }
+    function sendMessage(){ const name=document.getElementById('visitorName').value.trim(); const email=document.getElementById('visitorEmail').value.trim(); const msg=document.getElementById('visitorMessage').value.trim(); if(!name||!email||!msg){ alert('Please fill all fields'); return } alert('Message sent! (demo)'); closeModal(); }
+
+    // Small interactions
+    function openPost(id){ const p=posts.find(x=>x.id===id); if(!p) return; alert('Open post: ' + p.title + '\n(This demo opens a real post page in a full implementation)'); }
+    function viewGuide(id){ const g=guides.find(x=>x.id===id); if(!g) return; alert(g.name + '\n' + g.bio + '\nRating: ' + g.rating); }
+    function subscribe(){ const e=document.getElementById('newsletterEmail').value.trim(); if(!e) return alert('Enter email'); alert('Subscribed with ' + e + ' (demo)'); }
+
+    // Initialize
+    renderPosts(posts);
+    renderDestinations();
+    renderGuides();
+
+    // Accessibility: close modal with escape
+    window.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); })
+  </script>
+</body>
+</html>
